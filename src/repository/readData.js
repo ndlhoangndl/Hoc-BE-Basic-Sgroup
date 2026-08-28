@@ -5,7 +5,7 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const pathToDataFile = path.join(__dirname, '../data.json');
+const pathToDataFile = path.join(__dirname, '../../data.json');
 
 export const readData = async () => {
   try {
@@ -20,30 +20,12 @@ export const readData = async () => {
   }
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/*
-export const readData = async () => {
+export const writeData = async (jsonData) => {
   try {
-    const data = await fs.promises.readFile(pathToDataFile, 'utf-8');
-    const jsonData = JSON.parse(data);
-    
-    return jsonData;
-  } catch (error) {
-    console.error('Error reading data:', error);
+    await fs.promises.writeFile(pathToDataFile, JSON.stringify(jsonData, null, 2), 'utf-8');
+  }
+  catch (error) {
+    console.error('Error writing data:', error);
     throw error;
   }
-};
-*/
+}
